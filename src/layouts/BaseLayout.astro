@@ -42,10 +42,10 @@ const {
 
 const isUnderConstruction = siteConfig.underConstruction;
 const effectiveTitle = isUnderConstruction
-  ? `Site Under Construction | ${siteConfig.name}`
+  ? `Under Construction | ${siteConfig.name}`
   : title;
 const effectiveDescription = isUnderConstruction
-  ? `${siteConfig.name} website is currently under construction. Call ${siteConfig.phone.display} for 24/7 water tank and sump cleaning services in Champapet, Hyderabad.`
+  ? 'Our website is currently undergoing scheduled updates. We will be back online shortly.'
   : description;
 const effectiveNoindex = isUnderConstruction || noindex;
 
@@ -179,13 +179,15 @@ if (articleData) {
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="shortcut icon" href="/favicon.png" />
-    <meta name="theme-color" content="#102B3F" />
+    <meta name="theme-color" content={isUnderConstruction ? '#FAF8F5' : '#102B3F'} />
 
     <!-- Preconnect & Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href={isUnderConstruction
+        ? 'https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap'
+        : 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'}
       rel="stylesheet"
     />
 
@@ -202,7 +204,7 @@ if (articleData) {
   </head>
   <body
     class={isUnderConstruction
-      ? 'bg-slate-950 text-white antialiased min-h-screen flex flex-col'
+      ? 'bg-[#FAF8F5] text-[#1E1D1A] antialiased min-h-screen flex flex-col'
       : 'bg-brand-offwhite text-brand-charcoal antialiased min-h-screen flex flex-col has-mobile-action-bar'}
   >
     <!-- Google Tag Manager (noscript) -->
