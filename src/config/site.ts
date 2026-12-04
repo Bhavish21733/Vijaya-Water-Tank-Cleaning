@@ -13,6 +13,7 @@ export interface ServiceItem {
 }
 
 export interface SiteConfig {
+  underConstruction: boolean;
   name: string;
   legalName: string;
   shortName: string;
@@ -60,6 +61,8 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
+  // Set to false when ready to launch the full website
+  underConstruction: true,
   name: 'Vijaya Water Tank Cleaning Services',
   legalName: 'Vijaya Water Tank Cleaning Services',
   shortName: 'Vijaya',
